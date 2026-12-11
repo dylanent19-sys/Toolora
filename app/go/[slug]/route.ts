@@ -50,8 +50,11 @@ export async function GET(
         country: country || null,
       });
 
-    if (clickError) {
-      console.error('Affiliate click tracking failed:', clickError.message);
+   if (clickError) {
+  console.error('Affiliate click tracking failed:', clickError.message);
+} else {
+  console.info('AFFILIATE CLICK SAVED:', tool.slug);
+}
     }
 
     return NextResponse.redirect(destination, { status: 302 });
