@@ -202,12 +202,33 @@ export default function AnalyticsTables({
             </p>
           </div>
 
-          <div className="rounded-xl bg-slate-800 px-4 py-2">
-            <p className="text-xs text-slate-400">Total page views</p>
-            <p className="text-xl font-bold text-cyan-400">
-              {visitorTotal.toLocaleString()}
-            </p>
-          </div>
+         
+<div className="flex flex-wrap items-center gap-3">
+  <div className="rounded-xl bg-slate-800 px-4 py-2">
+    <p className="text-xs text-slate-400">Total page views</p>
+    <p className="text-xl font-bold text-cyan-400">
+      {visitorTotal.toLocaleString()}
+    </p>
+  </div>
+
+  <button
+    onClick={() =>
+      downloadCSV(
+        `toolora-visitor-report-${range}days.csv`,
+        ['Date', 'Page Views', 'Leading Country'],
+        visitorRows.map((row) => [
+          row.label,
+          row.total,
+          row.leader,
+        ])
+      )
+    }
+    className="rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-4 py-3 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-500/20"
+  >
+    ↓ Export CSV
+  </button>
+</div>
+
         </div>
 
         <div className="overflow-x-auto">
