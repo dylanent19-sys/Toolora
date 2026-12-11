@@ -1,0 +1,95 @@
+
+import { NextResponse } from 'next/server';
+import { createSupabaseServerClient } from '@/lib/supabase-server';
+
+export async function POST(request: Request) {
+  try {
+    const supabase = createSupabaseServerClient();
+
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
+
+    if (authError || !user) {
+      return NextResponse.json(
+        { error: 'You must be signed in.' },
+        { status: 401 }
+      );
+    }
+
+    const body = await request.json();
+
+    const {
+      name,
+      slug,
+      tagline,
+      description,
+      category,
+      pricing,
+      website,
+      affiliate_url,
+      affiliate_program,
+      tags,
+      featured,
+      published,
+    } = body;
+
+    if (
+      typeof name !== 'string' || !name.trim() ||
+      typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ||
+      typeof category !== 'string' || !category.trim() ||
+      !['Free', 'Freemium', 'Paid'].includes(pricing) ||
+      typeof website !== 'string' || !/^https?:\/\/\S+$/i.test(website)
+    ) {
+      return NextResponse.json(
+        { error: 'Please provide a valid name, slug, category, pricing and website.' },
+        { status: 400 }
+      );
+    }
+
+    if (tags !== undefined && (!Array.isArray(tags) || !tags.every(tag => typeof tag === 'string'))) {
+      return NextResponse.json(
+        { error: 'Tags must be a list of text values.' },
+        { status: 400 }
+      );
+    }
+
+    const { data, error } = await supabase
+      .from('tools')
+      .insert({
+        name: name.trim(),
+        slug,
+        tagline: typeof tagline === 'string' ? tagline : '',
+        description: typeof description === 'string' ? description : '',
+        category: category.trim(),
+        pricing,
+        website,
+        affiliate_url: typeof affiliate_url === 'string' && affiliate_url.trim()
+          ? affiliate_url.trim()
+          : null,
+        affiliate_program: typeof affiliate_program === 'string' && affiliate_program.trim()
+          ? affiliate_program.trim()
+          : null,
+        tags: tags ?? [],
+        featured: featured === true,
+        published: published === true,
+      })
+      .select()
+      .single();
+
+    if (error) {
+      return NextResponse.json(
+        { error: error.message },
+        { status: 400 }
+      );
+    }
+
+    return NextResponse.json({ tool: data }, { status: 201 });
+  } catch {
+    return NextResponse.json(
+      { error: 'Invalid request. Please check the submitted information.' },
+      { status: 400 }
+    );
+  }
+}
