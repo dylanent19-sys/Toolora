@@ -176,6 +176,8 @@ export default async function AnalyticsPage() {
         <div className="mt-8">
           <AnalyticsChart clicks={records} />
         </div>
+                {/* Professional daily analytics tables */}
+        <AnalyticsTables visits={visits} clicks={records} />
 
         {/* Popular pages and tools */}
         <section className="mt-8 grid gap-8 lg:grid-cols-2">
