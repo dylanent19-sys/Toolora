@@ -1,6 +1,7 @@
 
 import Link from 'next/link';
 import { createSupabaseServerClient } from '@/lib/supabase-server';
+import AddToolForm from '@/components/AddToolForm';
 
 export default async function AdminPage() {
   const supabase = createSupabaseServerClient();
@@ -84,6 +85,7 @@ export default async function AdminPage() {
             </div>
           ))}
         </div>
+        <AddToolForm />
       </div>
     </main>
   );
