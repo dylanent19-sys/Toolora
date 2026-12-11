@@ -28,11 +28,29 @@ export async function middleware(request: NextRequest) {
     }
   );
 
-  await supabase.auth.getUser();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/admin/login';
+
+    const redirectResponse = NextResponse.redirect(url);
+    response.cookies.getAll().forEach(cookie => {
+      redirectResponse.cookies.set(cookie);
+    });
+
+    return redirectResponse;
+  }
+
+  const adminEmail = process.env.ADMIN_EMAIL?.toLowerCase();
+
+  if (!adminEmail || user.email?.toLowerCase() !== adminEmail) {
+    return NextResponse.redirect(new URL('/', request.url));
+  }
 
   return response;
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/auth/:path*'],
+  matcher: ['/admin/:path*'],
 };
