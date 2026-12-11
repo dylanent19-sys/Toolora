@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import type { Tool } from '@/lib/tools';
-
+import ToolReviews from '@/components/ToolReviews';
 const baseUrl = 'https://toolora-xi-lyart.vercel.app';
 
 async function getTool(slug: string): Promise<Tool | null> {
@@ -94,6 +94,22 @@ export default async function ToolPage({
   if (!tool) {
     notFound();
   }
+  const { data: toolRecord } = await supabase
+  .from('tools')
+  .select('id')
+  .eq('slug', tool.slug)
+  .maybeSingle();
+
+if (!toolRecord) {
+  notFound();
+}
+
+const { data: reviewData } = await supabase
+  .from('tool_reviews')
+  .select('id, reviewer_name, rating, review_text, created_at')
+  .eq('tool_id', toolRecord.id)
+  .eq('status', 'approved')
+  .order('created_at', { ascending: false });
 
   // Fetch other published tools in the same category.
   const { data: relatedData } = await supabase
@@ -309,7 +325,10 @@ export default async function ToolPage({
             affiliate link.
           </p>
         </section>
-
+<ToolReviews
+  toolId={toolRecord.id}
+  initialReviews={reviewData ?? []}
+/>
         {relatedTools.length > 0 && (
           <section style={{ marginTop: '55px' }}>
             <h2>Related {tool.category} Tools</h2>
