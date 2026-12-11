@@ -26,6 +26,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  const categorySlugs = [
+    'ai-productivity',
+    'ai-writing',
+    'ai-image',
+    'ai-video',
+    'audio',
+    'design',
+    'marketing',
+    'research',
+  ];
+
+  const categoryPages: MetadataRoute.Sitemap = categorySlugs.map((slug) => ({
+    url: `${baseUrl}/categories/${slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly',
+    priority: 0.7,
+  }));
+
   try {
     const supabase = createClient(
       process.env.SUPABASE_URL!,
@@ -39,7 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     if (error) {
       console.error('Sitemap tools query failed:', error.message);
-      return staticPages;
+      return [...staticPages, ...categoryPages];
     }
 
     const toolPages: MetadataRoute.Sitemap = (tools || []).map((tool) => ({
@@ -51,9 +69,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }));
 
-    return [...staticPages, ...toolPages];
+    return [...staticPages, ...categoryPages, ...toolPages];
   } catch (error) {
     console.error('Sitemap generation failed:', error);
-    return staticPages;
+    return [...staticPages, ...categoryPages];
   }
 }
