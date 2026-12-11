@@ -191,7 +191,7 @@ export default function Privacy() {
       </p>
 
       <p>
-        <strong>Email:</strong> YOUR_BUSINESS_EMAIL
+        <strong>Email:</strong> tooloraai69@gmail.com
       </p>
 
       <p>
