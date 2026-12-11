@@ -95,9 +95,38 @@ export default async function ToolPage({
     notFound();
   }
 
+  // Fetch other published tools in the same category.
+  const { data: relatedData } = await supabase
+    .from('tools')
+    .select('*')
+    .eq('published', true)
+    .eq('category', tool.category)
+    .neq('slug', tool.slug)
+    .order('featured', { ascending: false })
+    .order('name')
+    .limit(4);
+
+  const relatedTools: Tool[] = (relatedData || []).map((row) => ({
+    slug: row.slug,
+    name: row.name,
+    tagline: row.tagline,
+    description: row.description,
+    category: row.category,
+    pricing: row.pricing,
+    featured: row.featured,
+    website: row.website,
+    affiliateUrl: row.affiliate_url ?? undefined,
+    affiliateProgram: row.affiliate_program ?? undefined,
+    tags: row.tags ?? [],
+  }));
+
   const features = tool.tags.length
     ? tool.tags
-    : [tool.category, 'AI-powered functionality', 'Digital productivity'];
+    : [
+        tool.category,
+        'AI-powered functionality',
+        'Digital productivity',
+      ];
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -170,9 +199,7 @@ export default async function ToolPage({
 
         <section style={{ marginTop: '45px' }}>
           <h2>Key Features and Capabilities</h2>
-          <p>
-            These topics are associated with this listing:
-          </p>
+          <p>These topics are associated with this listing:</p>
           <ul>
             {features.map((feature) => (
               <li key={feature} style={{ marginBottom: '12px' }}>
@@ -230,9 +257,7 @@ export default async function ToolPage({
 
           <article style={{ marginBottom: '24px' }}>
             <h3>What is {tool.name}?</h3>
-            <p>
-              {tool.description || tool.tagline}
-            </p>
+            <p>{tool.description || tool.tagline}</p>
           </article>
 
           <article style={{ marginBottom: '24px' }}>
@@ -300,7 +325,9 @@ export default async function ToolPage({
                     <div className="tool-icon">
                       {related.name.slice(0, 1)}
                     </div>
-                    <span className={`price ${related.pricing.toLowerCase()}`}>
+                    <span
+                      className={`price ${related.pricing.toLowerCase()}`}
+                    >
                       {related.pricing}
                     </span>
                   </div>
@@ -324,11 +351,12 @@ export default async function ToolPage({
             </div>
           </section>
         )}
-        
+
         <p style={{ marginTop: '45px' }}>
           <Link href="/">Explore more AI tools</Link>
         </p>
       </section>
     </main>
   );
-            }
+  }
+                                          
