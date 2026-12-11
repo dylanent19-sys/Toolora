@@ -24,6 +24,8 @@ export default function EditToolForm({ tool }: { tool: Tool }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [statusLoading, setStatusLoading] = useState(false);
+  const [published, setPublished] = useState(tool.published);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
@@ -46,6 +48,40 @@ export default function EditToolForm({ tool }: { tool: Tool }) {
     setForm(current => ({ ...current, [name]: value }));
   }
 
+  async function handlePublishToggle() {
+    setStatusLoading(true);
+    setError('');
+    setMessage('');
+
+    try {
+      const nextStatus = !published;
+
+      const response = await fetch('/api/admin/tools', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: tool.id,
+          published: nextStatus,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Could not change publishing status.');
+      }
+
+      setPublished(nextStatus);
+      setForm(current => ({ ...current, published: nextStatus }));
+      setMessage(nextStatus ? 'Tool published successfully!' : 'Tool unpublished successfully!');
+      router.refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong.');
+    } finally {
+      setStatusLoading(false);
+    }
+  }
+
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
@@ -58,6 +94,7 @@ export default function EditToolForm({ tool }: { tool: Tool }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...form,
+          published,
           id: tool.id,
           tags: form.tags.split(',').map(tag => tag.trim()).filter(Boolean),
         }),
@@ -103,9 +140,31 @@ export default function EditToolForm({ tool }: { tool: Tool }) {
           background: 'transparent',
           color: '#c4b5fd',
           cursor: 'pointer',
+          marginRight: '8px',
         }}
       >
         {open ? 'Close editor' : 'Edit'}
+      </button>
+
+      <button
+        type="button"
+        onClick={handlePublishToggle}
+        disabled={statusLoading}
+        style={{
+          padding: '9px 16px',
+          borderRadius: '7px',
+          border: 'none',
+          background: published ? '#991b1b' : '#15803d',
+          color: 'white',
+          cursor: statusLoading ? 'not-allowed' : 'pointer',
+          opacity: statusLoading ? 0.7 : 1,
+        }}
+      >
+        {statusLoading
+          ? 'Updating...'
+          : published
+            ? 'Unpublish'
+            : 'Publish'}
       </button>
 
       {open && (
@@ -216,8 +275,11 @@ export default function EditToolForm({ tool }: { tool: Tool }) {
             <label>
               <input
                 type="checkbox"
-                checked={form.published}
-                onChange={e => updateField('published', e.target.checked)}
+                checked={published}
+                onChange={e => {
+                  setPublished(e.target.checked);
+                  updateField('published', e.target.checked);
+                }}
               /> Published
             </label>
           </p>
