@@ -285,6 +285,46 @@ export default async function ToolPage({
           </p>
         </section>
 
+        {relatedTools.length > 0 && (
+          <section style={{ marginTop: '55px' }}>
+            <h2>Related {tool.category} Tools</h2>
+            <p>
+              Explore other AI tools in the same category and
+              discover alternatives that may suit your needs.
+            </p>
+
+            <div className="tool-grid">
+              {relatedTools.map((related) => (
+                <article className="tool-card" key={related.slug}>
+                  <div className="card-top">
+                    <div className="tool-icon">
+                      {related.name.slice(0, 1)}
+                    </div>
+                    <span className={`price ${related.pricing.toLowerCase()}`}>
+                      {related.pricing}
+                    </span>
+                  </div>
+
+                  <div className="card-copy">
+                    <h3>{related.name}</h3>
+                    <p>{related.tagline}</p>
+                  </div>
+
+                  <div className="card-meta">
+                    <span>{related.category}</span>
+                    <Link
+                      href={`/tools/${related.slug}`}
+                      className="card-link"
+                    >
+                      View tool <ArrowUpRight size={15} />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+        
         <p style={{ marginTop: '45px' }}>
           <Link href="/">Explore more AI tools</Link>
         </p>
