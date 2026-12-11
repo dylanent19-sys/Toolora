@@ -1,4 +1,4 @@
-
+import AnalyticsChart from '@/components/AnalyticsChart';
 import { createSupabaseServerClient } from '@/lib/supabase-server';
 
 export const dynamic = 'force-dynamic';
@@ -92,7 +92,9 @@ export default async function AnalyticsPage() {
             </div>
           ))}
         </section>
-
+        <div className="mt-8">
+          <AnalyticsChart clicks={records} />
+        </div>
         <section className="mt-8 grid gap-8 lg:grid-cols-2">
           <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
             <h2 className="text-xl font-bold">Most-clicked tools</h2>
