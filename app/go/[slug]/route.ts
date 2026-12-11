@@ -55,7 +55,6 @@ export async function GET(
 } else {
   console.info('AFFILIATE CLICK SAVED:', tool.slug);
 }
-    }
 
     return NextResponse.redirect(destination, { status: 302 });
   } catch (error) {
