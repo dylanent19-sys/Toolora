@@ -286,12 +286,33 @@ export default function AnalyticsTables({
             </p>
           </div>
 
-          <div className="rounded-xl bg-slate-800 px-4 py-2">
-            <p className="text-xs text-slate-400">Total affiliate clicks</p>
-            <p className="text-xl font-bold text-cyan-400">
-              {affiliateTotal.toLocaleString()}
-            </p>
-          </div>
+         
+<div className="flex flex-wrap items-center gap-3">
+  <div className="rounded-xl bg-slate-800 px-4 py-2">
+    <p className="text-xs text-slate-400">Total affiliate clicks</p>
+    <p className="text-xl font-bold text-cyan-400">
+      {affiliateTotal.toLocaleString()}
+    </p>
+  </div>
+
+  <button
+    onClick={() =>
+      downloadCSV(
+        `toolora-affiliate-report-${range}days.csv`,
+        ['Date', 'Total Clicks', 'Most Clicked Tool'],
+        affiliateRows.map((row) => [
+          row.label,
+          row.total,
+          row.leader,
+        ])
+      )
+    }
+    className="rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-4 py-3 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-500/20"
+  >
+    ↓ Export CSV
+  </button>
+</div>
+
         </div>
 
         <div className="overflow-x-auto">
