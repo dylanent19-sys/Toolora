@@ -34,23 +34,27 @@ export async function POST(request: Request) {
       }
     );
 
-    const { error } = await supabase
-      .from('page_views')
-      .insert({
-        page_path: pagePath,
-        referrer: request.headers.get('referer')?.slice(0, 2048) || null,
-        country: request.headers.get('x-vercel-ip-country') || null,
-      });
+   const { data, error } = await supabase
+  .from('page_views')
+  .insert({
+    page_path: pagePath,
+    referrer: request.headers.get('referer')?.slice(0, 2048) || null,
+    country: request.headers.get('x-vercel-ip-country') || null,
+  })
+  .select('id, page_path, viewed_at')
+  .single();
 
-    if (error) {
-      console.error('Page view tracking failed:', error.message);
-      return NextResponse.json(
-        { error: 'Could not record visit' },
-        { status: 500 }
-      );
-    }
+if (error) {
+  console.error('Page view tracking failed:', error.message);
+  return NextResponse.json(
+    { error: error.message },
+    { status: 500 }
+  );
+}
 
-    return NextResponse.json({ success: true });
+console.info('PAGE VIEW SAVED:', data);
+
+return NextResponse.json({ success: true, record: data });
   } catch (error) {
     console.error('Visitor tracking error:', error);
 
