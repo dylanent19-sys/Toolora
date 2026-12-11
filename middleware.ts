@@ -30,16 +30,15 @@ export async function middleware(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser();
 
+  // Allow visitors to reach the login page.
+  if (request.nextUrl.pathname === '/admin/login') {
+    return response;
+  }
+
   if (!user) {
     const url = request.nextUrl.clone();
     url.pathname = '/admin/login';
-
-    const redirectResponse = NextResponse.redirect(url);
-    response.cookies.getAll().forEach(cookie => {
-      redirectResponse.cookies.set(cookie);
-    });
-
-    return redirectResponse;
+    return NextResponse.redirect(url);
   }
 
   const adminEmail = process.env.ADMIN_EMAIL?.toLowerCase();
