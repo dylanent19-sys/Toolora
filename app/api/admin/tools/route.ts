@@ -96,6 +96,58 @@ export async function POST(request: Request) {
 
 export async function PUT(request: Request) {
   try {
+    
+export async function PATCH(request: Request) {
+  try {
+    const supabase = createSupabaseServerClient();
+
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      return NextResponse.json(
+        { error: 'You must be signed in.' },
+        { status: 401 }
+      );
+    }
+
+    const { id, published } = await request.json();
+
+    if (
+      typeof id !== 'string' ||
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id) ||
+      typeof published !== 'boolean'
+    ) {
+      return NextResponse.json(
+        { error: 'Invalid tool ID or publishing status.' },
+        { status: 400 }
+      );
+    }
+
+    const { data, error } = await supabase
+      .from('tools')
+      .update({ published })
+      .eq('id', id)
+      .select()
+      .single();
+
+    if (error) {
+      return NextResponse.json(
+        { error: error.message },
+        { status: 400 }
+      );
+    }
+
+    return NextResponse.json({ tool: data });
+  } catch {
+    return NextResponse.json(
+      { error: 'Could not update publishing status.' },
+      { status: 400 }
+    );
+  }
+}
+
     const supabase = createSupabaseServerClient();
 
     const {
