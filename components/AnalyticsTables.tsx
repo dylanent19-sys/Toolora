@@ -22,6 +22,36 @@ type DailyRow = {
   leader: string;
 };
 
+function downloadCSV(
+  filename: string,
+  headers: string[],
+  rows: (string | number)[][]
+) {
+  const escapeCSV = (value: string | number) =>
+    `"${String(value).replace(/"/g, '""')}"`;
+
+  const csv = [
+    headers.map(escapeCSV).join(','),
+    ...rows.map((row) => row.map(escapeCSV).join(',')),
+  ].join('\n');
+
+  const blob = new Blob(['\uFEFF' + csv], {
+    type: 'text/csv;charset=utf-8;',
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  URL.revokeObjectURL(url);
+}
+
+
 export default function AnalyticsTables({
   visits,
   clicks,
