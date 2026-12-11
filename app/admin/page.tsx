@@ -36,7 +36,22 @@ export default async function AdminPage() {
         <h1 style={{ fontSize: '32px', marginTop: '30px' }}>
           Toolora AI Admin
         </h1>
-
+<div style={{ marginTop: '20px', marginBottom: '25px' }}>
+  <a
+    href="/admin/analytics"
+    style={{
+      display: 'inline-block',
+      background: '#0891b2',
+      color: '#ffffff',
+      padding: '12px 22px',
+      borderRadius: '10px',
+      textDecoration: 'none',
+      fontWeight: 'bold',
+    }}
+  >
+    📊 View Analytics
+  </a>
+</div>
         <p style={{ color: '#aaa' }}>
           Manage your AI tools directory.
         </p>
