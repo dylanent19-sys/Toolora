@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { createSupabaseServerClient } from '@/lib/supabase-server';
 import AddToolForm from '@/components/AddToolForm';
+import EditToolForm from '@/components/EditToolForm';
 
 export default async function AdminPage() {
   const supabase = createSupabaseServerClient();
@@ -82,6 +83,7 @@ export default async function AdminPage() {
               }}>
                 {tool.published ? 'Published' : 'Unpublished'}
               </span>
+              <EditToolForm tool={tool} />
             </div>
           ))}
         </div>
