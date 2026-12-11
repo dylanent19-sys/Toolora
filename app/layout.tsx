@@ -7,8 +7,10 @@ export const metadata: Metadata = {
   title: 'Toolora AI — Discover the best AI tools',
   description:
     'Explore AI tools for writing, design, video, productivity, research and more.',
+  verification: {
+    google: '9K8f7cx9cigoO_hN-XfhYK2_KxNUKUK9y2AXKjIyvP0',
+  },
 };
-
 export default function RootLayout({
   children,
 }: {
