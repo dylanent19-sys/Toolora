@@ -31,4 +31,3 @@ export default async function Home() {
 
   return <TooloraApp tools={tools} />;
 }
-
