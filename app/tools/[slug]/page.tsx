@@ -12,6 +12,7 @@ import {
 import { supabase } from '@/lib/supabase';
 import type { Tool } from '@/lib/tools';
 import ToolReviews from '@/components/ToolReviews';
+export const dynamic = 'force-dynamic';
 const baseUrl = 'https://toolora-xi-lyart.vercel.app';
 
 async function getTool(slug: string): Promise<Tool | null> {
