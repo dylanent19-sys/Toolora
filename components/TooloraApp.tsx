@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Search, ArrowUpRight, Sparkles, Menu, X, SlidersHorizontal, ExternalLink, Zap, ShieldCheck, Globe2 } from 'lucide-react';
-import { categories, tools, type Tool } from '@/lib/tools';
+import { categories, type Tool } from '@/lib/tools';
 
 function ToolCard({ tool }: { tool: Tool }) {
   return <article className="tool-card">
@@ -12,7 +12,7 @@ function ToolCard({ tool }: { tool: Tool }) {
   </article>;
 }
 
-export default function TooloraApp() {
+export default function TooloraApp({ tools }: { tools: Tool[] }) {
   const [query,setQuery] = useState(''); const [category,setCategory] = useState('All'); const [pricing,setPricing] = useState('All'); const [mobileOpen,setMobileOpen] = useState(false);
   const filtered = useMemo(() => tools.filter(t => {
     const text = `${t.name} ${t.tagline} ${t.category} ${t.tags.join(' ')}`.toLowerCase();
