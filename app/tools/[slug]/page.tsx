@@ -105,12 +105,18 @@ if (!toolRecord) {
   notFound();
 }
 
-const { data: reviewData } = await supabase
+const { data: reviewData, error: reviewError } = await supabase
   .from('tool_reviews')
   .select('id, reviewer_name, rating, review_text, created_at')
   .eq('tool_id', toolRecord.id)
   .eq('status', 'approved')
   .order('created_at', { ascending: false });
+
+console.log('TOOLORA REVIEW DIAGNOSTIC:', {
+  toolFound: !!toolRecord,
+  reviewsFound: reviewData?.length ?? 0,
+  reviewError: reviewError?.message ?? null,
+});
 
   // Fetch other published tools in the same category.
   const { data: relatedData } = await supabase
