@@ -1,6 +1,7 @@
 
 import AnalyticsChart from '@/components/AnalyticsChart';
 import VisitorChart from '@/components/VisitorChart';
+import AnalyticsTables from '@/components/AnalyticsTables';
 import { createSupabaseServerClient } from '@/lib/supabase-server';
 
 export const dynamic = 'force-dynamic';
