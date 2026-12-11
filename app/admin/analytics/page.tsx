@@ -151,6 +151,10 @@ export default async function AnalyticsPage() {
             </div>
           ))}
         </section>
+                {/* Visitor traffic chart */}
+        <div className="mt-8">
+          <VisitorChart visits={visits} />
+        </div>
 
         {/* Affiliate click statistics */}
         <h2 className="mb-4 mt-10 text-xl font-bold">Affiliate performance</h2>
