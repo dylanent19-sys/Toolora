@@ -1,7 +1,7 @@
 export type Tool = {
   slug: string; name: string; tagline: string; description: string; category: string;
   pricing: 'Free' | 'Freemium' | 'Paid'; featured?: boolean; website: string;
-  affiliateUrl?: string; affiliateProgram?: string; tags: string[];
+  affiliateUrl?: string; affiliateProgram?: string; imageUrl?: string; tags: string[];
 };
 
 // Replace website / affiliateUrl with your tracked partner links after approval.
