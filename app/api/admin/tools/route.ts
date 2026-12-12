@@ -2,6 +2,29 @@
 import { NextResponse } from 'next/server';
 import { createSupabaseServerClient } from '@/lib/supabase-server';
 
+function validOptionalImageUrl(value: unknown) {
+  if (value === undefined || value === null || value === '') {
+    return true;
+  }
+
+  if (typeof value !== 'string') {
+    return false;
+  }
+
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' || url.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+function cleanImageUrl(value: unknown) {
+  return typeof value === 'string' && value.trim()
+    ? value.trim()
+    : null;
+}
+
 export async function POST(request: Request) {
   try {
     const supabase = createSupabaseServerClient();
@@ -28,6 +51,7 @@ export async function POST(request: Request) {
       category,
       pricing,
       website,
+      image_url,
       affiliate_url,
       affiliate_program,
       tags,
@@ -40,10 +64,11 @@ export async function POST(request: Request) {
       typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ||
       typeof category !== 'string' || !category.trim() ||
       !['Free', 'Freemium', 'Paid'].includes(pricing) ||
-      typeof website !== 'string' || !/^https?:\/\/\S+$/i.test(website)
+      typeof website !== 'string' || !/^https?:\/\/\S+$/i.test(website) ||
+      !validOptionalImageUrl(image_url)
     ) {
       return NextResponse.json(
-        { error: 'Please provide a valid name, slug, category, pricing and website.' },
+        { error: 'Please provide valid tool details and an image URL.' },
         { status: 400 }
       );
     }
@@ -68,6 +93,7 @@ export async function POST(request: Request) {
         category: category.trim(),
         pricing,
         website,
+        image_url: cleanImageUrl(image_url),
         affiliate_url: typeof affiliate_url === 'string' && affiliate_url.trim()
           ? affiliate_url.trim()
           : null,
@@ -123,6 +149,7 @@ export async function PUT(request: Request) {
       category,
       pricing,
       website,
+      image_url,
       affiliate_url,
       affiliate_program,
       tags,
@@ -137,10 +164,11 @@ export async function PUT(request: Request) {
       typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ||
       typeof category !== 'string' || !category.trim() ||
       !['Free', 'Freemium', 'Paid'].includes(pricing) ||
-      typeof website !== 'string' || !/^https?:\/\/\S+$/i.test(website)
+      typeof website !== 'string' || !/^https?:\/\/\S+$/i.test(website) ||
+      !validOptionalImageUrl(image_url)
     ) {
       return NextResponse.json(
-        { error: 'Please provide valid tool details.' },
+        { error: 'Please provide valid tool details and an image URL.' },
         { status: 400 }
       );
     }
@@ -165,6 +193,7 @@ export async function PUT(request: Request) {
         category: category.trim(),
         pricing,
         website,
+        image_url: cleanImageUrl(image_url),
         affiliate_url: typeof affiliate_url === 'string' && affiliate_url.trim()
           ? affiliate_url.trim()
           : null,
@@ -244,4 +273,4 @@ export async function PATCH(request: Request) {
       { status: 400 }
     );
   }
-}
+    }
