@@ -126,7 +126,10 @@ export default async function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqStructuredData).replace(/</g, '\\u003c'),
+          __html: JSON.stringify(faqStructuredData).replace(
+            /</g,
+            '\\u003c'
+          ),
         }}
       />
 
@@ -143,46 +146,50 @@ export default async function Home() {
             <h2 id="homepage-faq-heading">
               Frequently Asked Questions
             </h2>
-            <p>Everything you need to know about discovering AI tools on Toolora AI.</p>
+            <p>
+              Everything you need to know about discovering AI tools on
+              Toolora AI.
+            </p>
           </div>
         </div>
 
-{faqs.map((faq) => (
-  <details
-    key={faq.question}
-    style={{
-      maxWidth: '850px',
-      marginBottom: '12px',
-      padding: '18px 22px',
-      border: '1px solid rgba(255,255,255,0.12)',
-      borderRadius: '12px',
-      background: 'rgba(255,255,255,0.03)',
-    }}
-  >
-    <summary
-      style={{
-        cursor: 'pointer',
-        fontWeight: 600,
-        fontSize: '16px',
-        lineHeight: 1.5,
-      }}
-    >
-      {faq.question}
-    </summary>
-    <p
-      style={{
-        marginTop: '14px',
-        marginBottom: '0',
-        lineHeight: 1.8,
-        opacity: 0.85,
-      }}
-    >
-      {faq.answer}
-    </p>
-  </details>
-))}
-        
+        {faqs.map((faq) => (
+          <details
+            key={faq.question}
+            style={{
+              maxWidth: '850px',
+              marginBottom: '12px',
+              padding: '18px 22px',
+              border: '1px solid rgba(255,255,255,0.12)',
+              borderRadius: '12px',
+              background: 'rgba(255,255,255,0.03)',
+            }}
+          >
+            <summary
+              style={{
+                cursor: 'pointer',
+                fontWeight: 600,
+                fontSize: '16px',
+                lineHeight: 1.5,
+              }}
+            >
+              {faq.question}
+            </summary>
+
+            <p
+              style={{
+                marginTop: '14px',
+                marginBottom: '0',
+                lineHeight: 1.8,
+                opacity: 0.85,
+              }}
+            >
+              {faq.answer}
+            </p>
+          </details>
+        ))}
       </section>
     </>
   );
-                    }
+    }
+  
