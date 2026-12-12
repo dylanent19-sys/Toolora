@@ -6,11 +6,12 @@ import { useRouter } from 'next/navigation';
 
 export default function AddToolForm() {
   const router = useRouter();
+
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
-  const [form, setForm] = useState({
+  const initialForm = {
     name: '',
     slug: '',
     tagline: '',
@@ -18,12 +19,15 @@ export default function AddToolForm() {
     category: '',
     pricing: 'Freemium',
     website: '',
+    image_url: '',
     affiliate_url: '',
     affiliate_program: '',
     tags: '',
     featured: false,
     published: true,
-  });
+  };
+
+  const [form, setForm] = useState(initialForm);
 
   function updateField(name: string, value: string | boolean) {
     setForm(current => ({ ...current, [name]: value }));
@@ -43,6 +47,7 @@ export default function AddToolForm() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
     setLoading(true);
     setMessage('');
     setError('');
@@ -64,22 +69,7 @@ export default function AddToolForm() {
       }
 
       setMessage(`${result.tool.name} was added successfully!`);
-
-      setForm({
-        name: '',
-        slug: '',
-        tagline: '',
-        description: '',
-        category: '',
-        pricing: 'Freemium',
-        website: '',
-        affiliate_url: '',
-        affiliate_program: '',
-        tags: '',
-        featured: false,
-        published: true,
-      });
-
+      setForm(initialForm);
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong.');
@@ -205,6 +195,18 @@ export default function AddToolForm() {
               placeholder="https://example.com"
             />
 
+            <label>Tool image URL (optional)</label>
+            <input
+              style={inputStyle}
+              type="url"
+              value={form.image_url}
+              onChange={e => updateField('image_url', e.target.value)}
+              placeholder="https://example.com/tool-logo.png"
+            />
+            <p style={{ color: '#aaa', fontSize: '13px', marginTop: '-10px', marginBottom: '17px' }}>
+              Add a direct HTTPS image link for the tool's logo or image.
+            </p>
+
             <label>Affiliate URL (optional)</label>
             <input
               style={inputStyle}
@@ -281,5 +283,4 @@ export default function AddToolForm() {
       </details>
     </section>
   );
-                }
-                         
+}
