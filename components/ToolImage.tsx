@@ -1,10 +1,10 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 type ToolImageProps = {
-  src?: string;
+  src?: string | null;
   alt: string;
   fallback: string;
   className?: string;
@@ -17,6 +17,10 @@ export default function ToolImage({
   className = '',
 }: ToolImageProps) {
   const [imageFailed, setImageFailed] = useState(false);
+
+  useEffect(() => {
+    setImageFailed(false);
+  }, [src]);
 
   if (!src || imageFailed) {
     return (
@@ -32,11 +36,14 @@ export default function ToolImage({
 
   return (
     <img
+      key={src}
       src={src}
       alt={alt}
       className={className}
       onError={() => setImageFailed(true)}
-      loading="lazy"
+      loading="eager"
+      decoding="async"
+      referrerPolicy="no-referrer"
     />
   );
 }
