@@ -19,7 +19,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { categories, type Tool } from '@/lib/tools';
-
+import ToolImage from '@/components/ToolImage';
 function ToolCard({
   tool,
   selected,
@@ -34,7 +34,14 @@ function ToolCard({
   return (
     <article className="tool-card">
       <div className="card-top">
-        <div className="tool-icon">{tool.name.slice(0, 1)}</div>
+        <div className="tool-icon">
+  <ToolImage
+    src={tool.imageUrl}
+    alt={`${tool.name} logo`}
+    fallback={tool.name}
+    className="tool-card-image"
+  />
+</div>
         <span className={`price ${tool.pricing.toLowerCase()}`}>
           {tool.pricing}
         </span>
