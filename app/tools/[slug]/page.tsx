@@ -79,7 +79,9 @@ export async function generateMetadata({
       url: `${baseUrl}/tools/${tool.slug}`,
       siteName: 'Toolora AI',
       type: 'website',
-      images: tool.imageUrl ? [{ url: tool.imageUrl, alt: `${tool.name} logo` }] : undefined,
+      images: tool.imageUrl
+        ? [{ url: tool.imageUrl, alt: `${tool.name} logo` }]
+        : undefined,
     },
     twitter: {
       card: tool.imageUrl ? 'summary_large_image' : 'summary',
@@ -202,22 +204,7 @@ export default async function ToolPage({
         </div>
 
         {/* Main tool image */}
-        <div
-          style={{
-            width: '100%',
-            maxWidth: '260px',
-            height: '220px',
-            margin: '28px auto',
-            padding: '16px',
-            borderRadius: '22px',
-            background: 'rgba(255,255,255,0.04)',
-            border: '1px solid rgba(255,255,255,0.10)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            overflow: 'hidden',
-          }}
-        >
+        <div className="tool-detail-image-wrap">
           <ToolImage
             src={tool.imageUrl}
             alt={`${tool.name} logo`}
@@ -227,6 +214,7 @@ export default async function ToolPage({
         </div>
 
         <h1>{tool.name}</h1>
+
         <p>{tool.tagline}</p>
 
         <div style={{ marginTop: '30px' }}>
@@ -238,10 +226,12 @@ export default async function ToolPage({
 
         <section style={{ marginTop: '55px' }}>
           <h2>About {tool.name}</h2>
+
           <p>
             {tool.description ||
               `${tool.name} is an AI tool listed in the ${tool.category} category.`}
           </p>
+
           <p>
             Explore what this tool offers and visit its official website
             for the latest information about its features and services.
@@ -250,7 +240,9 @@ export default async function ToolPage({
 
         <section style={{ marginTop: '45px' }}>
           <h2>Key Features and Capabilities</h2>
+
           <p>These topics are associated with this listing:</p>
+
           <ul>
             {features.map((feature) => (
               <li key={feature} style={{ marginBottom: '12px' }}>
@@ -270,15 +262,18 @@ export default async function ToolPage({
 
         <section style={{ marginTop: '45px' }}>
           <h2>Advantages to Consider</h2>
+
           <ul>
             <li style={{ marginBottom: '12px' }}>
               Listed under {tool.category} to help visitors discover
               relevant tools.
             </li>
+
             <li style={{ marginBottom: '12px' }}>
               Pricing is labelled as {tool.pricing} to help visitors
               compare options.
             </li>
+
             <li style={{ marginBottom: '12px' }}>
               Visitors can explore the provider's website for further
               product information.
@@ -288,14 +283,17 @@ export default async function ToolPage({
 
         <section style={{ marginTop: '45px' }}>
           <h2>Limitations and Things to Check</h2>
+
           <ul>
             <li style={{ marginBottom: '12px' }}>
               Features and usage limits may vary depending on the
               provider's plan.
             </li>
+
             <li style={{ marginBottom: '12px' }}>
               Pricing and subscription conditions can change.
             </li>
+
             <li style={{ marginBottom: '12px' }}>
               Check the provider's terms, privacy policy and licensing
               conditions before using the service.
@@ -339,6 +337,7 @@ export default async function ToolPage({
 
         <section style={{ marginTop: '45px' }}>
           <h2>Explore {tool.name}</h2>
+
           <p>
             Ready to learn more? Visit the provider's website to
             explore its latest features and pricing.
@@ -369,6 +368,7 @@ export default async function ToolPage({
         {relatedTools.length > 0 && (
           <section style={{ marginTop: '55px' }}>
             <h2>Related {tool.category} Tools</h2>
+
             <p>
               Explore other AI tools in the same category and
               discover alternatives that may suit your needs.
@@ -401,6 +401,7 @@ export default async function ToolPage({
 
                   <div className="card-meta">
                     <span>{related.category}</span>
+
                     <Link
                       href={`/tools/${related.slug}`}
                       className="card-link"
