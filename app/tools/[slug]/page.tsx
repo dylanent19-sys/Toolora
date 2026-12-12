@@ -9,11 +9,14 @@ import {
   CheckCircle2,
   ExternalLink,
 } from 'lucide-react';
+
 import { supabase } from '@/lib/supabase';
 import type { Tool } from '@/lib/tools';
 import ToolReviews from '@/components/ToolReviews';
 import ToolImage from '@/components/ToolImage';
+
 export const dynamic = 'force-dynamic';
+
 const baseUrl = 'https://toolora-xi-lyart.vercel.app';
 
 async function getTool(slug: string): Promise<Tool | null> {
@@ -24,9 +27,7 @@ async function getTool(slug: string): Promise<Tool | null> {
     .eq('published', true)
     .maybeSingle();
 
-  if (error || !data) {
-    return null;
-  }
+  if (error || !data) return null;
 
   return {
     slug: data.slug,
@@ -39,10 +40,8 @@ async function getTool(slug: string): Promise<Tool | null> {
     website: data.website,
     affiliateUrl: data.affiliate_url ?? undefined,
     affiliateProgram: data.affiliate_program ?? undefined,
-
-imageUrl: data.image_url ?? undefined,
-
-tags: data.tags ?? [],
+    imageUrl: data.image_url ?? undefined,
+    tags: data.tags ?? [],
   };
 }
 
@@ -80,11 +79,13 @@ export async function generateMetadata({
       url: `${baseUrl}/tools/${tool.slug}`,
       siteName: 'Toolora AI',
       type: 'website',
+      images: tool.imageUrl ? [{ url: tool.imageUrl, alt: `${tool.name} logo` }] : undefined,
     },
     twitter: {
-      card: 'summary',
+      card: tool.imageUrl ? 'summary_large_image' : 'summary',
       title,
       description,
+      images: tool.imageUrl ? [tool.imageUrl] : undefined,
     },
   };
 }
@@ -96,33 +97,29 @@ export default async function ToolPage({
 }) {
   const tool = await getTool(params.slug);
 
-  if (!tool) {
-    notFound();
-  }
+  if (!tool) notFound();
+
   const { data: toolRecord } = await supabase
-  .from('tools')
-  .select('id')
-  .eq('slug', tool.slug)
-  .maybeSingle();
+    .from('tools')
+    .select('id')
+    .eq('slug', tool.slug)
+    .maybeSingle();
 
-if (!toolRecord) {
-  notFound();
-}
+  if (!toolRecord) notFound();
 
-const { data: reviewData, error: reviewError } = await supabase
-  .from('tool_reviews')
-  .select('id, reviewer_name, rating, review_text, created_at')
-  .eq('tool_id', toolRecord.id)
-  .eq('status', 'approved')
-  .order('created_at', { ascending: false });
+  const { data: reviewData, error: reviewError } = await supabase
+    .from('tool_reviews')
+    .select('id, reviewer_name, rating, review_text, created_at')
+    .eq('tool_id', toolRecord.id)
+    .eq('status', 'approved')
+    .order('created_at', { ascending: false });
 
-console.log('TOOLORA REVIEW DIAGNOSTIC:', {
-  toolFound: !!toolRecord,
-  reviewsFound: reviewData?.length ?? 0,
-  reviewError: reviewError?.message ?? null,
-});
+  console.log('TOOLORA REVIEW DIAGNOSTIC:', {
+    toolFound: !!toolRecord,
+    reviewsFound: reviewData?.length ?? 0,
+    reviewError: reviewError?.message ?? null,
+  });
 
-  // Fetch other published tools in the same category.
   const { data: relatedData } = await supabase
     .from('tools')
     .select('*')
@@ -144,10 +141,8 @@ console.log('TOOLORA REVIEW DIAGNOSTIC:', {
     website: row.website,
     affiliateUrl: row.affiliate_url ?? undefined,
     affiliateProgram: row.affiliate_program ?? undefined,
-
-imageUrl: row.image_url ?? undefined,
-
-tags: row.tags ?? [],
+    imageUrl: row.image_url ?? undefined,
+    tags: row.tags ?? [],
   }));
 
   const features = tool.tags.length
@@ -166,6 +161,7 @@ tags: row.tags ?? [],
     applicationCategory: tool.category,
     operatingSystem: 'Web',
     url: tool.website,
+    image: tool.imageUrl || undefined,
     offers: {
       '@type': 'Offer',
       category: tool.pricing,
@@ -203,6 +199,31 @@ tags: row.tags ?? [],
           <span>{tool.category}</span>
           <span>{tool.pricing}</span>
           {tool.featured && <span>Featured tool</span>}
+        </div>
+
+        {/* Main tool image */}
+        <div
+          style={{
+            width: '100%',
+            maxWidth: '260px',
+            height: '220px',
+            margin: '28px auto',
+            padding: '16px',
+            borderRadius: '22px',
+            background: 'rgba(255,255,255,0.04)',
+            border: '1px solid rgba(255,255,255,0.10)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            overflow: 'hidden',
+          }}
+        >
+          <ToolImage
+            src={tool.imageUrl}
+            alt={`${tool.name} logo`}
+            fallback={tool.name}
+            className="tool-detail-image"
+          />
         </div>
 
         <h1>{tool.name}</h1>
@@ -339,10 +360,12 @@ tags: row.tags ?? [],
             affiliate link.
           </p>
         </section>
-<ToolReviews
-  toolId={toolRecord.id}
-  initialReviews={reviewData ?? []}
-/>
+
+        <ToolReviews
+          toolId={toolRecord.id}
+          initialReviews={reviewData ?? []}
+        />
+
         {relatedTools.length > 0 && (
           <section style={{ marginTop: '55px' }}>
             <h2>Related {tool.category} Tools</h2>
@@ -356,8 +379,14 @@ tags: row.tags ?? [],
                 <article className="tool-card" key={related.slug}>
                   <div className="card-top">
                     <div className="tool-icon">
-                      {related.name.slice(0, 1)}
+                      <ToolImage
+                        src={related.imageUrl}
+                        alt={`${related.name} logo`}
+                        fallback={related.name}
+                        className="tool-card-image"
+                      />
                     </div>
+
                     <span
                       className={`price ${related.pricing.toLowerCase()}`}
                     >
@@ -391,5 +420,4 @@ tags: row.tags ?? [],
       </section>
     </main>
   );
-  }
-                                          
+}
