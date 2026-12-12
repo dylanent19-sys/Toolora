@@ -40,6 +40,7 @@ const articleSchema = {
 
 export default function SmallBusinessAIToolsGuide() {
   return (
+    
     <main
       className="legal-page"
       style={{
