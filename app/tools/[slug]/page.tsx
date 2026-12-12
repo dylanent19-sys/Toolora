@@ -39,7 +39,10 @@ async function getTool(slug: string): Promise<Tool | null> {
     website: data.website,
     affiliateUrl: data.affiliate_url ?? undefined,
     affiliateProgram: data.affiliate_program ?? undefined,
-    tags: data.tags ?? [],
+
+imageUrl: data.image_url ?? undefined,
+
+tags: data.tags ?? [],
   };
 }
 
@@ -141,7 +144,10 @@ console.log('TOOLORA REVIEW DIAGNOSTIC:', {
     website: row.website,
     affiliateUrl: row.affiliate_url ?? undefined,
     affiliateProgram: row.affiliate_program ?? undefined,
-    tags: row.tags ?? [],
+
+imageUrl: row.image_url ?? undefined,
+
+tags: row.tags ?? [],
   }));
 
   const features = tool.tags.length
