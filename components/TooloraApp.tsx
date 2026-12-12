@@ -504,10 +504,13 @@ export default function TooloraApp({ tools }: { tools: Tool[] }) {
         </Link>
         <p>Discover tools. Unlock possibilities.</p>
         <div>
-          <Link href="/privacy">Privacy</Link>
-          <Link href="/disclosure">Affiliate disclosure</Link>
-          <Link href="/admin">Admin</Link>
-        </div>
+          <div>
+  <Link href="/about">About</Link>
+  <Link href="/contact">Contact</Link>
+  <Link href="/privacy">Privacy Policy</Link>
+  <Link href="/disclosure">Affiliate Disclosure</Link>
+  <Link href="/admin">Admin</Link>
+</div>
         <small>
           © {new Date().getFullYear()} Toolora AI. Tool details and pricing may
           change; check each provider&apos;s website.
