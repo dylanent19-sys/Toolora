@@ -13,6 +13,7 @@ type Tool = {
   category: string;
   pricing: string;
   website: string;
+  image_url: string | null;
   affiliate_url: string | null;
   affiliate_program: string | null;
   tags: string[] | null;
@@ -37,6 +38,7 @@ export default function EditToolForm({ tool }: { tool: Tool }) {
     category: tool.category,
     pricing: tool.pricing,
     website: tool.website,
+    image_url: tool.image_url ?? '',
     affiliate_url: tool.affiliate_url ?? '',
     affiliate_program: tool.affiliate_program ?? '',
     tags: (tool.tags ?? []).join(', '),
@@ -239,6 +241,18 @@ export default function EditToolForm({ tool }: { tool: Tool }) {
             required
           />
 
+          <label>Tool image URL</label>
+          <input
+            style={inputStyle}
+            type="url"
+            placeholder="https://example.com/tool-logo.png"
+            value={form.image_url}
+            onChange={e => updateField('image_url', e.target.value)}
+          />
+          <small style={{ display: 'block', marginTop: '-10px', marginBottom: '15px', opacity: 0.7 }}>
+            Paste a direct image URL. Leave blank if no image is available.
+          </small>
+
           <label>Affiliate URL</label>
           <input
             style={inputStyle}
@@ -307,4 +321,4 @@ export default function EditToolForm({ tool }: { tool: Tool }) {
       )}
     </div>
   );
-}
+                                         }
