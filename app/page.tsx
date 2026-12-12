@@ -147,15 +147,41 @@ export default async function Home() {
           </div>
         </div>
 
-        {faqs.map((faq) => (
-          <article
-            key={faq.question}
-            style={{ marginBottom: '28px', maxWidth: '850px' }}
-          >
-            <h3>{faq.question}</h3>
-            <p>{faq.answer}</p>
-          </article>
-        ))}
+{faqs.map((faq) => (
+  <details
+    key={faq.question}
+    style={{
+      maxWidth: '850px',
+      marginBottom: '12px',
+      padding: '18px 22px',
+      border: '1px solid rgba(255,255,255,0.12)',
+      borderRadius: '12px',
+      background: 'rgba(255,255,255,0.03)',
+    }}
+  >
+    <summary
+      style={{
+        cursor: 'pointer',
+        fontWeight: 600,
+        fontSize: '16px',
+        lineHeight: 1.5,
+      }}
+    >
+      {faq.question}
+    </summary>
+    <p
+      style={{
+        marginTop: '14px',
+        marginBottom: '0',
+        lineHeight: 1.8,
+        opacity: 0.85,
+      }}
+    >
+      {faq.answer}
+    </p>
+  </details>
+))}
+        
       </section>
     </>
   );
