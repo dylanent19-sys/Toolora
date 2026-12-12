@@ -19,7 +19,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { categories, type Tool } from '@/lib/tools';
-import ToolImage from '@/components/ToolImage';
+import ToolImage from './ToolImage';
 function ToolCard({
   tool,
   selected,
