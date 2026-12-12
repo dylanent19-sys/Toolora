@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -27,7 +28,9 @@ async function getTool(slug: string): Promise<Tool | null> {
     .eq('published', true)
     .maybeSingle();
 
-  if (error || !data) return null;
+  if (error || !data) {
+    return null;
+  }
 
   return {
     slug: data.slug,
@@ -99,7 +102,9 @@ export default async function ToolPage({
 }) {
   const tool = await getTool(params.slug);
 
-  if (!tool) notFound();
+  if (!tool) {
+    notFound();
+  }
 
   const { data: toolRecord } = await supabase
     .from('tools')
@@ -107,7 +112,9 @@ export default async function ToolPage({
     .eq('slug', tool.slug)
     .maybeSingle();
 
-  if (!toolRecord) notFound();
+  if (!toolRecord) {
+    notFound();
+  }
 
   const { data: reviewData, error: reviewError } = await supabase
     .from('tool_reviews')
@@ -122,6 +129,7 @@ export default async function ToolPage({
     reviewError: reviewError?.message ?? null,
   });
 
+  // Fetch other published tools in the same category.
   const { data: relatedData } = await supabase
     .from('tools')
     .select('*')
@@ -204,7 +212,22 @@ export default async function ToolPage({
         </div>
 
         {/* Main tool image */}
-        <div className="tool-detail-image-wrap">
+        <div
+          style={{
+            width: '100%',
+            maxWidth: '260px',
+            height: '220px',
+            margin: '28px auto',
+            padding: '16px',
+            borderRadius: '22px',
+            background: 'rgba(255,255,255,0.04)',
+            border: '1px solid rgba(255,255,255,0.10)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            overflow: 'hidden',
+          }}
+        >
           <ToolImage
             src={tool.imageUrl}
             alt={`${tool.name} logo`}
@@ -311,6 +334,7 @@ export default async function ToolPage({
 
           <article style={{ marginBottom: '24px' }}>
             <h3>Is {tool.name} free?</h3>
+
             <p>
               Toolora AI currently lists {tool.name} as {tool.pricing}.
               Visit the provider's website to confirm current pricing,
@@ -320,6 +344,7 @@ export default async function ToolPage({
 
           <article style={{ marginBottom: '24px' }}>
             <h3>Where can I access {tool.name}?</h3>
+
             <p>
               You can visit the provider's website using the button
               on this page.
@@ -328,6 +353,7 @@ export default async function ToolPage({
 
           <article style={{ marginBottom: '24px' }}>
             <h3>Does Toolora AI own {tool.name}?</h3>
+
             <p>
               No. {tool.name} is listed for discovery purposes.
               It is provided and operated by its respective owner.
