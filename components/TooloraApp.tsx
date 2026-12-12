@@ -62,7 +62,9 @@ function ToolCard({
           marginTop: '16px',
           padding: '10px 12px',
           borderRadius: '9px',
-          border: selected ? '1px solid #8b5cf6' : '1px solid var(--border, #333)',
+          border: selected
+            ? '1px solid #8b5cf6'
+            : '1px solid var(--border, #333)',
           background: selected ? 'rgba(139, 92, 246, 0.14)' : 'transparent',
           color: selected ? '#a78bfa' : 'inherit',
           cursor: !selected && selectionLimitReached ? 'not-allowed' : 'pointer',
@@ -502,15 +504,17 @@ export default function TooloraApp({ tools }: { tools: Tool[] }) {
           </span>
           toolora<span>ai</span>
         </Link>
+
         <p>Discover tools. Unlock possibilities.</p>
+
         <div>
-          <div>
-  <Link href="/about">About</Link>
-  <Link href="/contact">Contact</Link>
-  <Link href="/privacy">Privacy Policy</Link>
-  <Link href="/disclosure">Affiliate Disclosure</Link>
-  <Link href="/admin">Admin</Link>
-</div>
+          <Link href="/about">About</Link>
+          <Link href="/contact">Contact</Link>
+          <Link href="/privacy">Privacy Policy</Link>
+          <Link href="/disclosure">Affiliate Disclosure</Link>
+          <Link href="/admin">Admin</Link>
+        </div>
+
         <small>
           © {new Date().getFullYear()} Toolora AI. Tool details and pricing may
           change; check each provider&apos;s website.
@@ -518,5 +522,4 @@ export default function TooloraApp({ tools }: { tools: Tool[] }) {
       </footer>
     </main>
   );
-              }
-                      
+      }
