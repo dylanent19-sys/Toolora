@@ -117,8 +117,9 @@ export default async function Home() {
     featured: row.featured,
     website: row.website,
     affiliateUrl: row.affiliate_url ?? undefined,
-    affiliateProgram: row.affiliate_program ?? undefined,
-    tags: row.tags ?? [],
+affiliateProgram: row.affiliate_program ?? undefined,
+imageUrl: row.image_url ?? undefined,
+tags: row.tags ?? [],
   }));
 
   return (
